@@ -783,8 +783,8 @@
             </div>
             <div>
               <span class="stat-label">Education</span>
-              <span class="stat-value">MS Robotics</span>
-              <span class="stat-sub">SUNY Buffalo · 2021–2022</span>
+              <span class="stat-value">MS Robotics · BE Electronics</span>
+              <span class="stat-sub">SUNY Buffalo '22 · MIT Pune '18</span>
             </div>
           </div>
           <div class="stat-card">
@@ -844,15 +844,23 @@
           <div class="exp-right">
             <div class="exp-bullet">
               <span class="exp-marker">›</span>
-              <p>Multi-modal 3D detection: <strong>YOLOv11-seg + LiDAR</strong> fusion, TRT optimized, <strong>25ms inference at 17Hz</strong> on NVIDIA Orin</p>
+              <p>Multi-modal 3D detection pipeline fusing <strong>YOLOv11-seg with LiDAR</strong> — mask-based frustum projection, 3D NMS for cross-FOV de-duplication, TensorRT-optimized — <strong>25ms inference at 17Hz</strong> on NVIDIA Orin</p>
             </div>
             <div class="exp-bullet">
               <span class="exp-marker">›</span>
-              <p>CUDA point cloud pipeline: <strong>54% throughput gain</strong> (13→20Hz), 15% CPU headroom recovered across the autonomy stack</p>
+              <p>GPU-accelerated point cloud pipeline using PCL and CUDA — ground plane segmentation, outlier removal, voxel downsampling, cluster extraction, reflective surface denoising — <strong>54% throughput gain</strong> (13→20Hz), 15% CPU headroom recovered</p>
             </div>
             <div class="exp-bullet">
               <span class="exp-marker">›</span>
-              <p>TensorRT optimization: <strong>2.5× speedup</strong>, FP16 quantization, &lt;1% mAP degradation vs FP32 baseline</p>
+              <p>TensorRT optimization: <strong>2.5× speedup</strong>, FP16 quantization, &lt;1% mAP degradation vs FP32 baseline for production pallet localization and obstacle detection</p>
+            </div>
+            <div class="exp-bullet">
+              <span class="exp-marker">›</span>
+              <p>Camera-LiDAR <strong>extrinsic calibration</strong> and multi-sensor temporal synchronization, ensuring consistent cross-modal data fusion across the 3D detection pipeline</p>
+            </div>
+            <div class="exp-bullet">
+              <span class="exp-marker">›</span>
+              <p>Core member of <strong>cross-functional task forces</strong> diagnosing critical production failures — sensor synchronization failures, edge-case runtime crashes — reducing mean time to resolution and improving fleet uptime</p>
             </div>
           </div>
         </div>
@@ -864,6 +872,10 @@
             <div class="exp-date">Feb 2023 – Aug 2024</div>
           </div>
           <div class="exp-right">
+            <div class="exp-bullet">
+              <span class="exp-marker">›</span>
+              <p>Led <strong>critical incident response</strong> as core member of the rapid-response task force — systematic root cause analysis of production failures maintaining fleet-wide system reliability</p>
+            </div>
             <div class="exp-bullet">
               <span class="exp-marker">›</span>
               <p><strong>3D safety zone system</strong> extending SICK-certified 2D laser geometry into volumetric collision prevention — deployed across <strong>3 production robot platforms</strong>, enabling regulatory sign-off for warehouse operation</p>
@@ -964,7 +976,9 @@
             <span class="skill-pill hot">YOLOv8/v11</span>
             <span class="skill-pill">OpenCV</span>
             <span class="skill-pill">NumPy</span>
+            <span class="skill-pill">Pandas</span>
             <span class="skill-pill">SciPy</span>
+            <span class="skill-pill">SQL</span>
           </div>
         </div>
         <div class="skill-group">
@@ -976,6 +990,7 @@
             <span class="skill-pill">TensorFlow</span>
             <span class="skill-pill">ONNX Runtime</span>
             <span class="skill-pill">W&amp;B</span>
+            <span class="skill-pill">MLflow</span>
             <span class="skill-pill">DVC</span>
           </div>
         </div>
@@ -985,6 +1000,8 @@
             <span class="skill-pill hot">ROS2</span>
             <span class="skill-pill hot">Nav2</span>
             <span class="skill-pill hot">BehaviorTree.CPP</span>
+            <span class="skill-pill">Move Base</span>
+            <span class="skill-pill">MBF</span>
             <span class="skill-pill">Gazebo</span>
             <span class="skill-pill">Isaac Sim</span>
             <span class="skill-pill">RViz2</span>
@@ -1010,7 +1027,9 @@
             <span class="skill-pill hot">EKF</span>
             <span class="skill-pill hot">SLAM</span>
             <span class="skill-pill">Kalman Filter</span>
+            <span class="skill-pill">Particle Filter</span>
             <span class="skill-pill">A*</span>
+            <span class="skill-pill">D*</span>
             <span class="skill-pill">RRT</span>
             <span class="skill-pill">Calibration</span>
             <span class="skill-pill">PRM</span>
