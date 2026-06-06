@@ -320,6 +320,18 @@
     .about-divider { height: 1px; background: var(--border); margin: 4px 0; }
     .highlight { color: var(--accent); font-weight: 400; }
 
+    .metric-strip {
+      display: flex;
+      gap: 24px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .metric-item { display: flex; flex-direction: column; gap: 3px; }
+    .metric-val { font-family: var(--ff-display); font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1; }
+    .metric-lbl { font-family: var(--ff-mono); font-size: 8px; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; }
+
     /* ════════════════════════════════════════
        SECTION 3 — EXPERIENCE
     ════════════════════════════════════════ */
@@ -708,7 +720,7 @@
       <div class="hero-left">
         <span class="hero-eyebrow fade-in" style="--delay:100ms">Robotics · Perception · Edge AI</span>
         <h1 class="hero-name fade-in" style="--delay:200ms">Krunal<br>Thakkar</h1>
-        <p class="hero-tagline fade-in" style="--delay:300ms">3+ years shipping production perception systems for autonomous forklifts. CUDA pipelines, multi-modal 3D detection, TensorRT on NVIDIA Orin.</p>
+        <p class="hero-tagline fade-in" style="--delay:300ms">I build perception systems that run in production — CUDA point cloud pipelines at 20Hz, multi-modal 3D detection fused from LiDAR and camera, TensorRT-optimized inference deployed on NVIDIA Orin in live autonomous forklift fleets.</p>
         <div class="hero-cta fade-in" style="--delay:400ms">
           <button class="btn-primary" id="hero-cta-btn">View Projects</button>
           <a class="btn-ghost" href="assets/resume.pdf" target="_blank">Resume →</a><!-- TODO: add resume PDF to assets/ -->
@@ -747,7 +759,7 @@
     <section class="section" id="about">
       <div class="about-left slide-left">
         <span class="section-label">// Who I Am</span>
-        <h2 class="section-heading">Get to Know Me</h2>
+        <h2 class="section-heading">3 Years in Production Robotics</h2>
         <div class="stat-cards">
           <div class="stat-card">
             <div class="stat-icon">
@@ -793,15 +805,32 @@
       </div>
       <div class="about-right slide-right">
         <p>I'm a Robotics Software Engineer with 3+ years building production perception and autonomy systems for autonomous warehouse forklifts at <span class="highlight">ArcBest Technologies</span>. My work spans the full stack — <span class="highlight">CUDA</span> point cloud pipelines, multi-modal 3D detection, <span class="highlight">TensorRT</span> optimization, and safety-critical obstacle systems deployed on <span class="highlight">NVIDIA Orin</span> hardware across live production fleets.</p>
-        <div class="about-divider"></div>
-        <p>I'm looking for roles in robotics perception, autonomous systems, or edge AI — across domains. The problems I find interesting are the ones where real-time constraints, sensor noise, and production reliability all have to be solved simultaneously.</p>
+        <div class="metric-strip">
+          <div class="metric-item">
+            <span class="metric-val">54%</span>
+            <span class="metric-lbl">Throughput gain</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val">25ms</span>
+            <span class="metric-lbl">3D detection</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val">2.5×</span>
+            <span class="metric-lbl">TRT speedup</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val">0.91</span>
+            <span class="metric-lbl">Pallet mAP</span>
+          </div>
+        </div>
+        <p>The problems I care about sit at the intersection of real-time constraints, sensor noise, and production reliability — all three at once, not in sequence. I'm looking for roles in robotics, autonomous systems, or edge AI where that combination actually matters.</p>
       </div>
     </section>
 
     <!-- ══════════ SECTION 3 — EXPERIENCE ══════════ -->
     <section class="section" id="work">
       <div class="slide-left">
-        <span class="section-label">// My Journey</span>
+        <span class="section-label">// Production Experience</span>
         <h2 class="section-heading">Experience</h2>
       </div>
       <div class="exp-cards">
@@ -837,15 +866,15 @@
           <div class="exp-right">
             <div class="exp-bullet">
               <span class="exp-marker">›</span>
-              <p><strong>3D safety system</strong> extending certified SICK 2D geometry into volumetric collision prevention, deployed across 3 production platforms</p>
+              <p><strong>3D safety zone system</strong> extending SICK-certified 2D laser geometry into volumetric collision prevention — deployed across <strong>3 production robot platforms</strong>, enabling regulatory sign-off for warehouse operation</p>
             </div>
             <div class="exp-bullet">
               <span class="exp-marker">›</span>
-              <p>Patent-pending <strong>fleet event monitoring system</strong> with Azure cloud integration for automated anomaly detection</p>
+              <p>Patent-pending <strong>fleet event monitoring system</strong>: real-time sensor anomaly ingestion, automated classification, and Azure cloud alerting covering the full deployed fleet</p>
             </div>
             <div class="exp-bullet">
               <span class="exp-marker">›</span>
-              <p>Custom <strong>ROS Costmap2D plugin</strong> for dynamic obstacle injection in navigation simulation pipelines</p>
+              <p>Custom <strong>ROS2 Costmap2D plugin</strong> for injecting dynamic 3D obstacles into Nav2 simulations — replaced manual test scaffolding and enabled repeatable regression testing of collision avoidance behaviors</p>
             </div>
           </div>
         </div>
@@ -855,7 +884,7 @@
     <!-- ══════════ SECTION 4 — PROJECTS ══════════ -->
     <section class="section" id="projects">
       <div class="slide-left">
-        <span class="section-label">// Some Things I've Built</span>
+        <span class="section-label">// Open Source</span>
         <h2 class="section-heading">Projects</h2>
       </div>
       <div class="proj-cards">
@@ -895,7 +924,7 @@
           </div>
           <div class="proj-body">
             <div class="proj-title">PyTorch → ONNX → TensorRT Pipeline</div>
-            <p class="proj-desc">Reproducible ML deployment pipeline from PyTorch training to TRT engine, benchmarked on NVIDIA A2000 and Jetson Orin. Covers FP16 quantization, engine benchmarking, and accuracy validation.</p>
+            <p class="proj-desc">End-to-end deployment pipeline that achieves 2.5× inference speedup via FP16 quantization on NVIDIA Orin — the same workflow used to ship YOLOv11-seg in a production autonomous forklift fleet. Covers ONNX export, TRT engine build, INT8 calibration, and latency benchmarking.</p>
             <div class="proj-metric">2.5× speedup · FP16 · &lt;1% mAP delta · Jetson Orin</div>
             <div class="tech-pills">
               <span class="tech-pill">TensorRT</span>
@@ -996,11 +1025,11 @@
         <span class="section-label" style="display:block;text-align:center">// Get In Touch</span>
         <h2 class="section-heading">Contact Me</h2>
       </div>
-      <p class="contact-subtext">Open to robotics, perception, and edge AI roles. Shoot me a message and I'll get back to you.</p>
-      <form class="contact-form" novalidate>
-        <input  class="form-field" type="text"  placeholder="Full Name"  autocomplete="name">
-        <input  class="form-field" type="email" placeholder="Email"       autocomplete="email">
-        <textarea class="form-field"            placeholder="Message"></textarea>
+      <p class="contact-subtext">Looking for roles in robotics, autonomous systems, or edge AI — any domain. If you're working on something interesting, I'd like to hear about it.</p>
+      <form class="contact-form" id="contact-form" action="https://formspree.io/f/TODO_FORM_ID" method="POST"><!-- TODO: sign up at formspree.io → create form → replace TODO_FORM_ID -->
+        <input  class="form-field" type="text"  name="name"    placeholder="Full Name"  autocomplete="name"  required>
+        <input  class="form-field" type="email" name="email"   placeholder="Email"      autocomplete="email" required>
+        <textarea class="form-field"            name="message" placeholder="Message"                         required></textarea>
         <button class="btn-primary" id="contact-submit" type="submit" style="width:100%;font-size:13px;letter-spacing:0.08em">Send Message</button>
       </form>
       <div class="contact-social">
@@ -1023,7 +1052,7 @@
           </svg>
         </a>
       </div>
-      <p class="footer-line">Built with HTML · CSS · JS · Deployed on GitHub Pages</p>
+      <p class="footer-line">© 2026 Krunal Thakkar</p>
     </section>
 
   </div><!-- /#scroll-container -->
@@ -1073,18 +1102,38 @@
 
     document.querySelectorAll('.slide-left, .slide-right').forEach(el => slideObserver.observe(el));
 
-    // ── Contact form ──
-    const contactBtn = document.getElementById('contact-submit');
-    contactBtn.addEventListener('click', e => {
+    // ── Contact form (Formspree) ──
+    const contactForm = document.getElementById('contact-form');
+    const contactBtn  = document.getElementById('contact-submit');
+    contactForm.addEventListener('submit', async e => {
       e.preventDefault();
-      contactBtn.textContent = '✓ Message Sent';
-      contactBtn.style.borderColor = '#4ade80';
-      contactBtn.style.color = '#4ade80';
+      contactBtn.textContent = 'Sending…';
+      contactBtn.disabled = true;
+      try {
+        const res = await fetch(contactForm.action, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          contactBtn.textContent = '✓ Message Sent';
+          contactBtn.style.borderColor = '#4ade80';
+          contactBtn.style.color = '#4ade80';
+          contactForm.reset();
+        } else {
+          throw new Error();
+        }
+      } catch {
+        contactBtn.textContent = 'Failed — email me directly';
+        contactBtn.style.borderColor = '#f87171';
+        contactBtn.style.color = '#f87171';
+      }
       setTimeout(() => {
         contactBtn.textContent = 'Send Message';
         contactBtn.style.borderColor = '';
         contactBtn.style.color = '';
-      }, 2500);
+        contactBtn.disabled = false;
+      }, 3000);
     });
   </script>
 </body>
