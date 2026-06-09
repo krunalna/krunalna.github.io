@@ -659,7 +659,6 @@
       vertical-align: middle;
       animation: cursorBlink 0.65s step-end infinite;
     }
-    .typing-cursor.hide { opacity: 0; animation: none; }
 
     /* ── Dock entrance ── */
     #dock {
@@ -1272,18 +1271,33 @@
     const eyebrowText = 'Robotics Software Engineer · Perception · Navigation · Edge AI';
     const typedEl  = document.getElementById('eyebrow-text');
     const cursorEl = document.getElementById('typing-cursor');
-    setTimeout(() => {
+
+    function typeLoop() {
       let i = 0;
-      function type() {
+      // Type forward
+      function typeForward() {
         if (i <= eyebrowText.length) {
           typedEl.textContent = eyebrowText.slice(0, i++);
-          setTimeout(type, 36);
+          setTimeout(typeForward, 36);
         } else {
-          setTimeout(() => cursorEl.classList.add('hide'), 1400);
+          // Pause at end, then delete
+          setTimeout(deleteBack, 1800);
         }
       }
-      type();
-    }, 750);
+      // Delete backward
+      function deleteBack() {
+        if (i >= 0) {
+          typedEl.textContent = eyebrowText.slice(0, i--);
+          setTimeout(deleteBack, 18);
+        } else {
+          // Pause at empty, then retype
+          setTimeout(typeForward, 600);
+        }
+      }
+      typeForward();
+    }
+
+    setTimeout(typeLoop, 750);
 
     // ── Count-up numbers (fires when about section enters view) ──
     let countedUp = false;
