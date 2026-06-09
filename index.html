@@ -718,9 +718,9 @@
     <!-- ══════════ SECTION 1 — HERO ══════════ -->
     <section class="section" id="hero">
       <div class="hero-left">
-        <span class="hero-eyebrow fade-in" style="--delay:100ms">Robotics · Perception · Edge AI</span>
+        <span class="hero-eyebrow fade-in" style="--delay:100ms">Robotics Software Engineer · Perception · Navigation · Edge AI</span>
         <h1 class="hero-name fade-in" style="--delay:200ms">Krunal<br>Thakkar</h1>
-        <p class="hero-tagline fade-in" style="--delay:300ms">I build perception systems that run in production — CUDA point cloud pipelines at 20Hz, multi-modal 3D detection fused from LiDAR and camera, TensorRT-optimized inference deployed on NVIDIA Orin in live autonomous forklift fleets.</p>
+        <p class="hero-tagline fade-in" style="--delay:300ms">Production warehouse robotics — the kind where downtime has a real cost and sensor noise, occlusion, and tight latency budgets are Tuesday, not edge cases. Three years at ArcBest Technologies building across the full autonomy stack: CUDA perception pipelines, TensorRT inference on Jetson Orin, Nav2 navigation with BehaviorTree.CPP, and MQTT fleet telemetry. Perception is where I go deepest, but the problems I've solved don't stay in one layer. Pune-based, open to Bangalore.</p>
         <div class="hero-cta fade-in" style="--delay:400ms">
           <button class="btn-primary" id="hero-cta-btn">View Projects</button>
           <a class="btn-ghost" href="assets/resume.pdf" target="_blank">Resume →</a><!-- TODO: add resume PDF to assets/ -->
@@ -758,7 +758,6 @@
     <!-- ══════════ SECTION 2 — ABOUT ══════════ -->
     <section class="section" id="about">
       <div class="about-left slide-left">
-        <span class="section-label">// Who I Am</span>
         <h2 class="section-heading">3 Years in Production Robotics</h2>
         <div class="stat-cards">
           <div class="stat-card">
@@ -797,14 +796,14 @@
             </div>
             <div>
               <span class="stat-label">Domain</span>
-              <span class="stat-value">Perception · Edge AI</span>
-              <span class="stat-sub">ROS2 · NVIDIA Orin</span>
+              <span class="stat-value">Perception · Nav · Edge AI</span>
+              <span class="stat-sub">ROS2 · Orin · BehaviorTree</span>
             </div>
           </div>
         </div>
       </div>
       <div class="about-right slide-right">
-        <p>I'm a Robotics Software Engineer with 3+ years building production perception and autonomy systems for autonomous warehouse forklifts at <span class="highlight">ArcBest Technologies</span>. My work spans the full stack — <span class="highlight">CUDA</span> point cloud pipelines, multi-modal 3D detection, <span class="highlight">TensorRT</span> optimization, and safety-critical obstacle systems deployed on <span class="highlight">NVIDIA Orin</span> hardware across live production fleets.</p>
+        <p>Warehouse environments are adversarial for robots — retroreflective surfaces, forklift occlusion, featureless corridors, and latency budgets that don't forgive. The systems I've built at ArcBest Technologies are designed around those constraints: GPU-accelerated <span class="highlight">CUDA/PCL</span> pipelines that pushed point cloud throughput from 13 to 20Hz, multi-modal 3D detection fusing YOLOv11-seg with LiDAR at 25ms on <span class="highlight">NVIDIA Orin</span>, and <span class="highlight">TensorRT</span> FP16 optimization that delivered a 2.5× speedup without meaningfully touching mAP. On the navigation side: <span class="highlight">ROS2/Nav2</span> with <span class="highlight">BehaviorTree.CPP</span> behavioral planning, SLAM-based localization with IMU+odometry fusion for GPS-denied corridors, and an <span class="highlight">MQTT</span> fleet telemetry pipeline with patent-pending Azure event monitoring. Perception is where I go deepest — but in production, the layers don't separate cleanly, and neither does my work.</p>
         <div class="metric-strip">
           <div class="metric-item">
             <span class="metric-val">54%</span>
@@ -823,14 +822,13 @@
             <span class="metric-lbl">Pallet mAP</span>
           </div>
         </div>
-        <p>The problems I care about sit at the intersection of real-time constraints, sensor noise, and production reliability — all three at once, not in sequence. I'm looking for roles in robotics, autonomous systems, or edge AI where that combination actually matters.</p>
+        <p>The problems I care about sit at the intersection of real-time constraints, sensor noise, and production reliability — all three at once, not in sequence. M.S. Robotics, SUNY Buffalo. Open to Robotics Software Engineer, Navigation Engineer, Perception Engineer, and Edge AI Engineer roles in <span class="highlight">Pune / Bangalore</span>.</p>
       </div>
     </section>
 
     <!-- ══════════ SECTION 3 — EXPERIENCE ══════════ -->
     <section class="section" id="work">
       <div class="slide-left">
-        <span class="section-label">// Production Experience</span>
         <h2 class="section-heading">Experience</h2>
       </div>
       <div class="exp-cards">
@@ -874,38 +872,56 @@
           <div class="exp-right">
             <div class="exp-bullet">
               <span class="exp-marker">›</span>
-              <p>Led <strong>critical incident response</strong> as core member of the rapid-response task force — systematic root cause analysis of production failures maintaining fleet-wide system reliability</p>
+              <p>Extended certified <strong>SICK 2D safety field geometry</strong> into volumetric collision prevention — 3D LiDAR point cloud analysis, real-time obstacle detection deployed across <strong>3 production platforms</strong>, enabling regulatory sign-off for warehouse operation</p>
             </div>
             <div class="exp-bullet">
               <span class="exp-marker">›</span>
-              <p><strong>3D safety zone system</strong> extending SICK-certified 2D laser geometry into volumetric collision prevention — deployed across <strong>3 production robot platforms</strong>, enabling regulatory sign-off for warehouse operation</p>
+              <p>Spearheaded migration from finite state machines to <strong>BehaviorTree.CPP</strong> for autonomous behavioral planning in the <strong>ROS2/Nav2</strong> navigation stack — improved modularity, debuggability, and enabled complex multi-step mission execution</p>
             </div>
             <div class="exp-bullet">
               <span class="exp-marker">›</span>
-              <p>Patent-pending <strong>fleet event monitoring system</strong>: real-time sensor anomaly ingestion, automated classification, and Azure cloud alerting covering the full deployed fleet</p>
+              <p>Implemented <strong>wheel odometry kinematics, IMU sensor fusion</strong>, and map-to-odom frame alignment for GPS-denied <strong>SLAM-based localization</strong> in warehouse corridors; added health monitoring and automatic odometry fallback, resolving drift in feature-sparse environments</p>
             </div>
             <div class="exp-bullet">
               <span class="exp-marker">›</span>
-              <p>Custom <strong>ROS2 Costmap2D plugin</strong> for injecting dynamic 3D obstacles into Nav2 simulations — replaced manual test scaffolding and enabled repeatable regression testing of collision avoidance behaviors</p>
+              <p>Custom <strong>ROS2 Costmap2D plugin</strong> for injecting dynamic polygonal obstacles into Nav2 simulations — replaced manual test scaffolding and enabled repeatable regression testing of collision avoidance behaviors</p>
+            </div>
+            <div class="exp-bullet">
+              <span class="exp-marker">›</span>
+              <p>Patent-pending <strong>fleet event monitoring system</strong>: real-time robot state ingestion via <strong>MQTT pub/sub</strong> and <strong>REST API</strong> endpoints, automated anomaly classification, and <strong>Azure cloud</strong> alerting covering the full deployed fleet</p>
+            </div>
+          </div>
+        </div>
+        <div class="exp-card slide-left" style="--delay:240ms">
+          <div class="exp-left">
+            <div class="exp-logo">HK</div>
+            <div class="exp-role">Mechatronics Intern</div>
+            <div class="exp-company">Hyundai HATCI</div>
+            <div class="exp-date">Jun – Aug 2022</div>
+          </div>
+          <div class="exp-right">
+            <div class="exp-bullet">
+              <span class="exp-marker">›</span>
+              <p>Designed and executed simulation experiments in <strong>MuJoCo + ROS2</strong> for the Ultimate Mobility Vehicle — validated joint load profiles against force-plate ground reaction data to set FEA safety margins for the mechanical team</p>
+            </div>
+            <div class="exp-bullet">
+              <span class="exp-marker">›</span>
+              <p>Configured custom-built actuators using <strong>TwinCAT as EtherCAT master</strong> with Motion Lab software — verified performance across position, velocity, and current control modes for leg joint validation</p>
+            </div>
+            <div class="exp-bullet">
+              <span class="exp-marker">›</span>
+              <p>Built a <strong>Remote Access System</strong> to operate the test-bench vehicle remotely and visualize it in RViz/MuJoCo from the lab — installed and documented bring-up guide for RT-capable Intel NUC with Debian 11</p>
             </div>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- ══════════ SECTION 4 — PROJECTS ══════════ -->
     <section class="section" id="projects">
       <div class="slide-left">
-        <span class="section-label">// Open Source</span>
         <h2 class="section-heading">Projects</h2>
       </div>
       <div class="proj-cards">
         <div class="proj-card slide-left" style="--delay:0ms">
-          <div class="proj-media">
-            <span class="proj-domain-tag">Sensor Fusion</span>
-            <!-- DROP MEDIA HERE -->
-            <span class="proj-placeholder">demo.gif</span>
-          </div>
           <div class="proj-body">
             <div class="proj-title">LiDAR-Camera Frustum Fusion</div>
             <p class="proj-desc">3D object detection pipeline fusing YOLOv8 2D detections with KITTI LiDAR point clouds via frustum projection geometry in ROS2. Produces Detection3DArray with synchronized multi-modal timestamps.</p>
@@ -929,11 +945,6 @@
           </div>
         </div>
         <div class="proj-card slide-left" style="--delay:120ms">
-          <div class="proj-media">
-            <span class="proj-domain-tag">Edge AI</span>
-            <!-- DROP MEDIA HERE -->
-            <span class="proj-placeholder">benchmark.png</span>
-          </div>
           <div class="proj-body">
             <div class="proj-title">PyTorch → ONNX → TensorRT Pipeline</div>
             <p class="proj-desc">End-to-end deployment pipeline that achieves 2.5× inference speedup via FP16 quantization on NVIDIA Orin — the same workflow used to ship YOLOv11-seg in a production autonomous forklift fleet. Covers ONNX export, TRT engine build, INT8 calibration, and latency benchmarking.</p>
@@ -945,7 +956,7 @@
               <span class="tech-pill">Docker</span>
               <span class="tech-pill">NVIDIA Orin</span>
             </div>
-            <a class="proj-link" id="link-trt" href="#" target="_blank" rel="noopener noreferrer"><!-- TODO: add GitHub URL -->
+            <a class="proj-link" id="link-trt" href="https://github.com/krunalna/tensorrt-edge-benchmark" target="_blank" rel="noopener noreferrer">
               View on GitHub
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14" aria-hidden="true">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
@@ -955,13 +966,44 @@
             </a>
           </div>
         </div>
+
+        <div class="proj-card slide-left" style="--delay:240ms">
+          <div class="proj-body">
+            <div class="proj-title">F1TENTH Autonomous Racing — IROS Grand Prix</div>
+            <p class="proj-desc">Collaborative autonomous race car build for the 10th F1TENTH Grand Prix at IROS. Configured VESC motor controller, LiDAR, and Jetson Xavier NX on chassis. Implemented and deployed planning algorithms (gap-following, pure pursuit) for real-time competitive racing in a 10-person team.</p>
+            <div class="proj-metric">Jetson Xavier NX · ROS · LiDAR · VESC · IROS 2022</div>
+            <div class="tech-pills">
+              <span class="tech-pill">ROS</span>
+              <span class="tech-pill">Jetson Xavier NX</span>
+              <span class="tech-pill">LiDAR</span>
+              <span class="tech-pill">VESC</span>
+              <span class="tech-pill">Python</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="proj-card slide-left" style="--delay:360ms">
+          <div class="proj-body">
+            <div class="proj-title">MuJoCo + ROS2 Joint Dynamics Simulation — HATCI</div>
+            <p class="proj-desc">Simulation experiments in MuJoCo (Multi-Joint dynamics with Contact) integrated with ROS2 for Hyundai's Ultimate Mobility Vehicle. Validated joint load profiles against force-plate ground reaction data, informing FEA safety margins. Configured TwinCAT EtherCAT actuators and built a remote test-bench access system visualized in RViz.</p>
+            <div class="proj-metric">MuJoCo · ROS2 · TwinCAT · EtherCAT · Intel NUC RT · Debian 11</div>
+            <div class="tech-pills">
+              <span class="tech-pill">MuJoCo</span>
+              <span class="tech-pill">ROS2</span>
+              <span class="tech-pill">TwinCAT</span>
+              <span class="tech-pill">EtherCAT</span>
+              <span class="tech-pill">RViz</span>
+              <span class="tech-pill">C++</span>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
     <!-- ══════════ SECTION 5 — SKILLS ══════════ -->
     <section class="section" id="skills">
       <div class="slide-left">
-        <span class="section-label">// What I Work With</span>
         <h2 class="section-heading">Technical Stack</h2>
       </div>
       <div class="skills-grid">
@@ -1016,6 +1058,8 @@
             <span class="skill-pill hot">Git</span>
             <span class="skill-pill">Azure</span>
             <span class="skill-pill">CI/CD</span>
+            <span class="skill-pill">MQTT</span>
+            <span class="skill-pill">REST API</span>
             <span class="skill-pill">CAN Bus</span>
             <span class="skill-pill">Bash</span>
           </div>
@@ -1041,10 +1085,9 @@
     <!-- ══════════ SECTION 6 — CONTACT ══════════ -->
     <section class="section" id="contact">
       <div class="slide-left">
-        <span class="section-label" style="display:block;text-align:center">// Get In Touch</span>
         <h2 class="section-heading">Contact Me</h2>
       </div>
-      <p class="contact-subtext">Looking for roles in robotics, autonomous systems, or edge AI — any domain. If you're working on something interesting, I'd like to hear about it.</p>
+      <p class="contact-subtext">Looking for Robotics Software Engineer, Navigation Engineer, Perception Engineer, or Edge AI roles in Pune or Bangalore — open to any domain building serious autonomous systems. If you're working on something interesting, I'd like to hear about it.</p>
       <form class="contact-form" id="contact-form" action="https://formspree.io/f/xpqeqypo" method="POST">        <input  class="form-field" type="text"  name="name"    placeholder="Full Name"  autocomplete="name"  required>
         <input  class="form-field" type="email" name="email"   placeholder="Email"      autocomplete="email" required>
         <textarea class="form-field"            name="message" placeholder="Message"                         required></textarea>
