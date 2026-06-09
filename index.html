@@ -320,6 +320,18 @@
     .about-divider { height: 1px; background: var(--border); margin: 4px 0; }
     .highlight { color: var(--accent); font-weight: 400; }
 
+    .metric-strip {
+      display: flex;
+      gap: 24px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .metric-item { display: flex; flex-direction: column; gap: 3px; }
+    .metric-val { font-family: var(--ff-display); font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1; }
+    .metric-lbl { font-family: var(--ff-mono); font-size: 8px; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; }
+
     /* ════════════════════════════════════════
        SECTION 3 — EXPERIENCE
     ════════════════════════════════════════ */
@@ -402,10 +414,10 @@
       border-radius: var(--r-card);
       display: grid;
       grid-template-columns: 1fr 1.3fr;
-      overflow: hidden;
+      position: relative;
       transition: border-color var(--ease);
     }
-    .proj-card:hover { border-color: #c8a96e30; }
+    .proj-card:hover { border-color: var(--accent); }
 
     .proj-media {
       background: var(--bg);
@@ -605,6 +617,25 @@
       0%, 100% { filter: drop-shadow(0 0 4px #c8a96e40); }
       50%       { filter: drop-shadow(0 0 8px #c8a96e80); }
     }
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+    @keyframes dockEntrance {
+      from { opacity: 0; transform: translateX(-50%) translateY(36px); }
+      to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+    @keyframes iconPop {
+      0%   { opacity: 0; transform: scale(0.5); }
+      70%  { transform: scale(1.15); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes dockBounce {
+      0%   { transform: scale(1); }
+      35%  { transform: scale(1.28); }
+      65%  { transform: scale(0.9); }
+      100% { transform: scale(1); }
+    }
 
     .fade-in {
       opacity: 0;
@@ -616,6 +647,71 @@
     .slide-right { opacity: 0; }
     .slide-left.in-view  { animation: slideInLeft  500ms ease forwards; animation-delay: var(--delay, 0ms); }
     .slide-right.in-view { animation: slideInRight 500ms ease forwards; animation-delay: var(--delay, 0ms); }
+
+    /* ── Typing cursor ── */
+    #eyebrow-text { }
+    .typing-cursor {
+      display: inline-block;
+      width: 1px;
+      height: 0.85em;
+      background: var(--accent);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: cursorBlink 0.65s step-end infinite;
+    }
+
+    /* ── Dock entrance ── */
+    #dock {
+      opacity: 0;
+      transform: translateX(-50%) translateY(36px);
+      animation: dockEntrance 420ms cubic-bezier(0.34,1.56,0.64,1) 300ms forwards;
+    }
+    .dock-item { opacity: 0; }
+    .dock-item.icon-in {
+      animation: iconPop 280ms cubic-bezier(0.34,1.56,0.64,1) forwards;
+    }
+    .dock-item.bounce-active { animation: dockBounce 350ms ease forwards; }
+
+    /* ── Scroll progress bar ── */
+    #scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--accent);
+      z-index: 200;
+      transition: width 0.1s linear;
+    }
+
+    /* ── Project card border trace ── */
+    .proj-card {
+      --trace: 0%;
+      border: 1px solid var(--border);
+      transition: border-color 200ms ease, box-shadow 200ms ease;
+    }
+    .proj-card.tracing {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent-dim), 0 4px 24px #c8a96e12;
+    }
+
+    /* ── Count-up ── */
+    .metric-val { transition: color 0.3s ease; }
+
+    /* ── Skill cascade ── */
+    .skill-pill {
+      opacity: 0;
+      transform: translateY(5px);
+      transition: opacity 0.3s ease, transform 0.3s ease, border-color 200ms ease, color 200ms ease, background 200ms ease;
+    }
+    .skill-pill.pill-in { opacity: 1; transform: translateY(0); }
+
+    /* ── Bullet stagger ── */
+    .exp-bullet {
+      opacity: 0;
+      transform: translateX(-10px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .exp-bullet.bullet-in { opacity: 1; transform: translateX(0); }
 
     /* ════════════════════════════════════════
        MOBILE
@@ -649,6 +745,8 @@
   </style>
 </head>
 <body>
+  <!-- Scroll progress bar -->
+  <div id="scroll-progress"></div>
 
   <!-- Fixed KT monogram -->
   <div id="kt-monogram">KT</div>
@@ -706,9 +804,9 @@
     <!-- ══════════ SECTION 1 — HERO ══════════ -->
     <section class="section" id="hero">
       <div class="hero-left">
-        <span class="hero-eyebrow fade-in" style="--delay:100ms">Robotics · Perception · Edge AI</span>
+        <span class="hero-eyebrow fade-in" style="--delay:100ms"><span id="eyebrow-text"></span><span class="typing-cursor" id="typing-cursor"></span></span>
         <h1 class="hero-name fade-in" style="--delay:200ms">Krunal<br>Thakkar</h1>
-        <p class="hero-tagline fade-in" style="--delay:300ms">3+ years shipping production perception systems for autonomous forklifts. CUDA pipelines, multi-modal 3D detection, TensorRT on NVIDIA Orin.</p>
+        <p class="hero-tagline fade-in" style="--delay:300ms">Production warehouse robotics — the kind where downtime has a real cost and sensor noise, occlusion, and tight latency budgets are Tuesday, not edge cases. Three years at ArcBest Technologies building across the full autonomy stack: CUDA perception pipelines, TensorRT inference on Jetson Orin, Nav2 navigation with BehaviorTree.CPP, and MQTT fleet telemetry. Perception is where I go deepest, but the problems I've solved don't stay in one layer. Pune-based, open to Bangalore.</p>
         <div class="hero-cta fade-in" style="--delay:400ms">
           <button class="btn-primary" id="hero-cta-btn">View Projects</button>
           <a class="btn-ghost" href="assets/resume.pdf" target="_blank">Resume →</a><!-- TODO: add resume PDF to assets/ -->
@@ -746,8 +844,7 @@
     <!-- ══════════ SECTION 2 — ABOUT ══════════ -->
     <section class="section" id="about">
       <div class="about-left slide-left">
-        <span class="section-label">// Who I Am</span>
-        <h2 class="section-heading">Get to Know Me</h2>
+        <h2 class="section-heading">3 Years in Production Robotics</h2>
         <div class="stat-cards">
           <div class="stat-card">
             <div class="stat-icon">
@@ -771,8 +868,8 @@
             </div>
             <div>
               <span class="stat-label">Education</span>
-              <span class="stat-value">MS Robotics</span>
-              <span class="stat-sub">SUNY Buffalo · 2021–2022</span>
+              <span class="stat-value">MS Robotics · BE Electronics</span>
+              <span class="stat-sub">SUNY Buffalo '22 · MIT Pune '18</span>
             </div>
           </div>
           <div class="stat-card">
@@ -785,23 +882,39 @@
             </div>
             <div>
               <span class="stat-label">Domain</span>
-              <span class="stat-value">Perception · Edge AI</span>
-              <span class="stat-sub">ROS2 · NVIDIA Orin</span>
+              <span class="stat-value">Perception · Nav · Edge AI</span>
+              <span class="stat-sub">ROS2 · Orin · BehaviorTree</span>
             </div>
           </div>
         </div>
       </div>
       <div class="about-right slide-right">
-        <p>I'm a Robotics Software Engineer with 3+ years building production perception and autonomy systems for autonomous warehouse forklifts at <span class="highlight">ArcBest Technologies</span>. My work spans the full stack — <span class="highlight">CUDA</span> point cloud pipelines, multi-modal 3D detection, <span class="highlight">TensorRT</span> optimization, and safety-critical obstacle systems deployed on <span class="highlight">NVIDIA Orin</span> hardware across live production fleets.</p>
-        <div class="about-divider"></div>
-        <p>I'm looking for roles in robotics perception, autonomous systems, or edge AI — across domains. The problems I find interesting are the ones where real-time constraints, sensor noise, and production reliability all have to be solved simultaneously.</p>
+        <p>Warehouse environments are adversarial for robots — retroreflective surfaces, forklift occlusion, featureless corridors, and latency budgets that don't forgive. The systems I've built at ArcBest Technologies are designed around those constraints: GPU-accelerated <span class="highlight">CUDA/PCL</span> pipelines that pushed point cloud throughput from 13 to 20Hz, multi-modal 3D detection fusing YOLOv11-seg with LiDAR at 25ms on <span class="highlight">NVIDIA Orin</span>, and <span class="highlight">TensorRT</span> FP16 optimization that delivered a 2.5× speedup without meaningfully touching mAP. On the navigation side: <span class="highlight">ROS2/Nav2</span> with <span class="highlight">BehaviorTree.CPP</span> behavioral planning, SLAM-based localization with IMU+odometry fusion for GPS-denied corridors, and an <span class="highlight">MQTT</span> fleet telemetry pipeline with patent-pending Azure event monitoring. Perception is where I go deepest — but in production, the layers don't separate cleanly, and neither does my work.</p>
+        <div class="metric-strip">
+          <div class="metric-item">
+            <span class="metric-val" id="m-throughput">54%</span>
+            <span class="metric-lbl">Throughput gain</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val" id="m-detection">25ms</span>
+            <span class="metric-lbl">3D detection</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val" id="m-speedup">2.5×</span>
+            <span class="metric-lbl">TRT speedup</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val" id="m-map">0.91</span>
+            <span class="metric-lbl">Pallet mAP</span>
+          </div>
+        </div>
+        <p>The problems I care about sit at the intersection of real-time constraints, sensor noise, and production reliability — all three at once, not in sequence. M.S. Robotics, SUNY Buffalo. Open to Robotics Software Engineer, Navigation Engineer, Perception Engineer, and Edge AI Engineer roles in <span class="highlight">Pune / Bangalore</span>.</p>
       </div>
     </section>
 
     <!-- ══════════ SECTION 3 — EXPERIENCE ══════════ -->
     <section class="section" id="work">
       <div class="slide-left">
-        <span class="section-label">// My Journey</span>
         <h2 class="section-heading">Experience</h2>
       </div>
       <div class="exp-cards">
@@ -815,15 +928,23 @@
           <div class="exp-right">
             <div class="exp-bullet">
               <span class="exp-marker">›</span>
-              <p>Multi-modal 3D detection: <strong>YOLOv11-seg + LiDAR</strong> fusion, TRT optimized, <strong>25ms inference at 17Hz</strong> on NVIDIA Orin</p>
+              <p>Multi-modal 3D detection pipeline fusing <strong>YOLOv11-seg with LiDAR</strong> — mask-based frustum projection, 3D NMS for cross-FOV de-duplication, TensorRT-optimized — <strong>25ms inference at 17Hz</strong> on NVIDIA Orin</p>
             </div>
             <div class="exp-bullet">
               <span class="exp-marker">›</span>
-              <p>CUDA point cloud pipeline: <strong>54% throughput gain</strong> (13→20Hz), 15% CPU headroom recovered across the autonomy stack</p>
+              <p>GPU-accelerated point cloud pipeline using PCL and CUDA — ground plane segmentation, outlier removal, voxel downsampling, cluster extraction, reflective surface denoising — <strong>54% throughput gain</strong> (13→20Hz), 15% CPU headroom recovered</p>
             </div>
             <div class="exp-bullet">
               <span class="exp-marker">›</span>
-              <p>TensorRT optimization: <strong>2.5× speedup</strong>, FP16 quantization, &lt;1% mAP degradation vs FP32 baseline</p>
+              <p>TensorRT optimization: <strong>2.5× speedup</strong>, FP16 quantization, &lt;1% mAP degradation vs FP32 baseline for production pallet localization and obstacle detection</p>
+            </div>
+            <div class="exp-bullet">
+              <span class="exp-marker">›</span>
+              <p>Camera-LiDAR <strong>extrinsic calibration</strong> and multi-sensor temporal synchronization, ensuring consistent cross-modal data fusion across the 3D detection pipeline</p>
+            </div>
+            <div class="exp-bullet">
+              <span class="exp-marker">›</span>
+              <p>Core member of <strong>cross-functional task forces</strong> diagnosing critical production failures — sensor synchronization failures, edge-case runtime crashes — reducing mean time to resolution and improving fleet uptime</p>
             </div>
           </div>
         </div>
@@ -837,34 +958,56 @@
           <div class="exp-right">
             <div class="exp-bullet">
               <span class="exp-marker">›</span>
-              <p><strong>3D safety system</strong> extending certified SICK 2D geometry into volumetric collision prevention, deployed across 3 production platforms</p>
+              <p>Extended certified <strong>SICK 2D safety field geometry</strong> into volumetric collision prevention — 3D LiDAR point cloud analysis, real-time obstacle detection deployed across <strong>3 production platforms</strong>, enabling regulatory sign-off for warehouse operation</p>
             </div>
             <div class="exp-bullet">
               <span class="exp-marker">›</span>
-              <p>Patent-pending <strong>fleet event monitoring system</strong> with Azure cloud integration for automated anomaly detection</p>
+              <p>Spearheaded migration from finite state machines to <strong>BehaviorTree.CPP</strong> for autonomous behavioral planning in the <strong>ROS2/Nav2</strong> navigation stack — improved modularity, debuggability, and enabled complex multi-step mission execution</p>
             </div>
             <div class="exp-bullet">
               <span class="exp-marker">›</span>
-              <p>Custom <strong>ROS Costmap2D plugin</strong> for dynamic obstacle injection in navigation simulation pipelines</p>
+              <p>Implemented <strong>wheel odometry kinematics, IMU sensor fusion</strong>, and map-to-odom frame alignment for GPS-denied <strong>SLAM-based localization</strong> in warehouse corridors; added health monitoring and automatic odometry fallback, resolving drift in feature-sparse environments</p>
+            </div>
+            <div class="exp-bullet">
+              <span class="exp-marker">›</span>
+              <p>Custom <strong>ROS2 Costmap2D plugin</strong> for injecting dynamic polygonal obstacles into Nav2 simulations — replaced manual test scaffolding and enabled repeatable regression testing of collision avoidance behaviors</p>
+            </div>
+            <div class="exp-bullet">
+              <span class="exp-marker">›</span>
+              <p>Patent-pending <strong>fleet event monitoring system</strong>: real-time robot state ingestion via <strong>MQTT pub/sub</strong> and <strong>REST API</strong> endpoints, automated anomaly classification, and <strong>Azure cloud</strong> alerting covering the full deployed fleet</p>
+            </div>
+          </div>
+        </div>
+        <div class="exp-card slide-left" style="--delay:240ms">
+          <div class="exp-left">
+            <div class="exp-logo">HK</div>
+            <div class="exp-role">Mechatronics Intern</div>
+            <div class="exp-company">Hyundai HATCI</div>
+            <div class="exp-date">Jun – Aug 2022</div>
+          </div>
+          <div class="exp-right">
+            <div class="exp-bullet">
+              <span class="exp-marker">›</span>
+              <p>Designed and executed simulation experiments in <strong>MuJoCo + ROS2</strong> for the Ultimate Mobility Vehicle — validated joint load profiles against force-plate ground reaction data to set FEA safety margins for the mechanical team</p>
+            </div>
+            <div class="exp-bullet">
+              <span class="exp-marker">›</span>
+              <p>Configured custom-built actuators using <strong>TwinCAT as EtherCAT master</strong> with Motion Lab software — verified performance across position, velocity, and current control modes for leg joint validation</p>
+            </div>
+            <div class="exp-bullet">
+              <span class="exp-marker">›</span>
+              <p>Built a <strong>Remote Access System</strong> to operate the test-bench vehicle remotely and visualize it in RViz/MuJoCo from the lab — installed and documented bring-up guide for RT-capable Intel NUC with Debian 11</p>
             </div>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- ══════════ SECTION 4 — PROJECTS ══════════ -->
     <section class="section" id="projects">
       <div class="slide-left">
-        <span class="section-label">// Some Things I've Built</span>
         <h2 class="section-heading">Projects</h2>
       </div>
       <div class="proj-cards">
         <div class="proj-card slide-left" style="--delay:0ms">
-          <div class="proj-media">
-            <span class="proj-domain-tag">Sensor Fusion</span>
-            <!-- DROP MEDIA HERE -->
-            <span class="proj-placeholder">demo.gif</span>
-          </div>
           <div class="proj-body">
             <div class="proj-title">LiDAR-Camera Frustum Fusion</div>
             <p class="proj-desc">3D object detection pipeline fusing YOLOv8 2D detections with KITTI LiDAR point clouds via frustum projection geometry in ROS2. Produces Detection3DArray with synchronized multi-modal timestamps.</p>
@@ -888,14 +1031,9 @@
           </div>
         </div>
         <div class="proj-card slide-left" style="--delay:120ms">
-          <div class="proj-media">
-            <span class="proj-domain-tag">Edge AI</span>
-            <!-- DROP MEDIA HERE -->
-            <span class="proj-placeholder">benchmark.png</span>
-          </div>
           <div class="proj-body">
             <div class="proj-title">PyTorch → ONNX → TensorRT Pipeline</div>
-            <p class="proj-desc">Reproducible ML deployment pipeline from PyTorch training to TRT engine, benchmarked on NVIDIA A2000 and Jetson Orin. Covers FP16 quantization, engine benchmarking, and accuracy validation.</p>
+            <p class="proj-desc">End-to-end deployment pipeline that achieves 2.5× inference speedup via FP16 quantization on NVIDIA Orin — the same workflow used to ship YOLOv11-seg in a production autonomous forklift fleet. Covers ONNX export, TRT engine build, INT8 calibration, and latency benchmarking.</p>
             <div class="proj-metric">2.5× speedup · FP16 · &lt;1% mAP delta · Jetson Orin</div>
             <div class="tech-pills">
               <span class="tech-pill">TensorRT</span>
@@ -904,7 +1042,7 @@
               <span class="tech-pill">Docker</span>
               <span class="tech-pill">NVIDIA Orin</span>
             </div>
-            <a class="proj-link" id="link-trt" href="#" target="_blank" rel="noopener noreferrer"><!-- TODO: add GitHub URL -->
+            <a class="proj-link" id="link-trt" href="https://github.com/krunalna/tensorrt-edge-benchmark" target="_blank" rel="noopener noreferrer">
               View on GitHub
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14" aria-hidden="true">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
@@ -914,13 +1052,44 @@
             </a>
           </div>
         </div>
+
+        <div class="proj-card slide-left" style="--delay:240ms">
+          <div class="proj-body">
+            <div class="proj-title">F1TENTH Autonomous Racing — IROS Grand Prix</div>
+            <p class="proj-desc">Collaborative autonomous race car build for the 10th F1TENTH Grand Prix at IROS. Configured VESC motor controller, LiDAR, and Jetson Xavier NX on chassis. Implemented and deployed planning algorithms (gap-following, pure pursuit) for real-time competitive racing in a 10-person team.</p>
+            <div class="proj-metric">Jetson Xavier NX · ROS · LiDAR · VESC · IROS 2022</div>
+            <div class="tech-pills">
+              <span class="tech-pill">ROS</span>
+              <span class="tech-pill">Jetson Xavier NX</span>
+              <span class="tech-pill">LiDAR</span>
+              <span class="tech-pill">VESC</span>
+              <span class="tech-pill">Python</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="proj-card slide-left" style="--delay:360ms">
+          <div class="proj-body">
+            <div class="proj-title">MuJoCo + ROS2 Joint Dynamics Simulation — HATCI</div>
+            <p class="proj-desc">Simulation experiments in MuJoCo (Multi-Joint dynamics with Contact) integrated with ROS2 for Hyundai's Ultimate Mobility Vehicle. Validated joint load profiles against force-plate ground reaction data, informing FEA safety margins. Configured TwinCAT EtherCAT actuators and built a remote test-bench access system visualized in RViz.</p>
+            <div class="proj-metric">MuJoCo · ROS2 · TwinCAT · EtherCAT · Intel NUC RT · Debian 11</div>
+            <div class="tech-pills">
+              <span class="tech-pill">MuJoCo</span>
+              <span class="tech-pill">ROS2</span>
+              <span class="tech-pill">TwinCAT</span>
+              <span class="tech-pill">EtherCAT</span>
+              <span class="tech-pill">RViz</span>
+              <span class="tech-pill">C++</span>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
     <!-- ══════════ SECTION 5 — SKILLS ══════════ -->
     <section class="section" id="skills">
       <div class="slide-left">
-        <span class="section-label">// What I Work With</span>
         <h2 class="section-heading">Technical Stack</h2>
       </div>
       <div class="skills-grid">
@@ -935,7 +1104,9 @@
             <span class="skill-pill hot">YOLOv8/v11</span>
             <span class="skill-pill">OpenCV</span>
             <span class="skill-pill">NumPy</span>
+            <span class="skill-pill">Pandas</span>
             <span class="skill-pill">SciPy</span>
+            <span class="skill-pill">SQL</span>
           </div>
         </div>
         <div class="skill-group">
@@ -947,6 +1118,7 @@
             <span class="skill-pill">TensorFlow</span>
             <span class="skill-pill">ONNX Runtime</span>
             <span class="skill-pill">W&amp;B</span>
+            <span class="skill-pill">MLflow</span>
             <span class="skill-pill">DVC</span>
           </div>
         </div>
@@ -956,6 +1128,8 @@
             <span class="skill-pill hot">ROS2</span>
             <span class="skill-pill hot">Nav2</span>
             <span class="skill-pill hot">BehaviorTree.CPP</span>
+            <span class="skill-pill">Move Base</span>
+            <span class="skill-pill">MBF</span>
             <span class="skill-pill">Gazebo</span>
             <span class="skill-pill">Isaac Sim</span>
             <span class="skill-pill">RViz2</span>
@@ -970,6 +1144,8 @@
             <span class="skill-pill hot">Git</span>
             <span class="skill-pill">Azure</span>
             <span class="skill-pill">CI/CD</span>
+            <span class="skill-pill">MQTT</span>
+            <span class="skill-pill">REST API</span>
             <span class="skill-pill">CAN Bus</span>
             <span class="skill-pill">Bash</span>
           </div>
@@ -981,7 +1157,9 @@
             <span class="skill-pill hot">EKF</span>
             <span class="skill-pill hot">SLAM</span>
             <span class="skill-pill">Kalman Filter</span>
+            <span class="skill-pill">Particle Filter</span>
             <span class="skill-pill">A*</span>
+            <span class="skill-pill">D*</span>
             <span class="skill-pill">RRT</span>
             <span class="skill-pill">Calibration</span>
             <span class="skill-pill">PRM</span>
@@ -993,14 +1171,12 @@
     <!-- ══════════ SECTION 6 — CONTACT ══════════ -->
     <section class="section" id="contact">
       <div class="slide-left">
-        <span class="section-label" style="display:block;text-align:center">// Get In Touch</span>
         <h2 class="section-heading">Contact Me</h2>
       </div>
-      <p class="contact-subtext">Open to robotics, perception, and edge AI roles. Shoot me a message and I'll get back to you.</p>
-      <form class="contact-form" novalidate>
-        <input  class="form-field" type="text"  placeholder="Full Name"  autocomplete="name">
-        <input  class="form-field" type="email" placeholder="Email"       autocomplete="email">
-        <textarea class="form-field"            placeholder="Message"></textarea>
+      <p class="contact-subtext">Looking for Robotics Software Engineer, Navigation Engineer, Perception Engineer, or Edge AI roles in Pune or Bangalore — open to any domain building serious autonomous systems. If you're working on something interesting, I'd like to hear about it.</p>
+      <form class="contact-form" id="contact-form" action="https://formspree.io/f/xpqeqypo" method="POST">        <input  class="form-field" type="text"  name="name"    placeholder="Full Name"  autocomplete="name"  required>
+        <input  class="form-field" type="email" name="email"   placeholder="Email"      autocomplete="email" required>
+        <textarea class="form-field"            name="message" placeholder="Message"                         required></textarea>
         <button class="btn-primary" id="contact-submit" type="submit" style="width:100%;font-size:13px;letter-spacing:0.08em">Send Message</button>
       </form>
       <div class="contact-social">
@@ -1023,7 +1199,7 @@
           </svg>
         </a>
       </div>
-      <p class="footer-line">Built with HTML · CSS · JS · Deployed on GitHub Pages</p>
+      <p class="footer-line">© 2026 Krunal Thakkar</p>
     </section>
 
   </div><!-- /#scroll-container -->
@@ -1047,15 +1223,33 @@
       });
     });
 
-    // ── Dock: active state tracking via IntersectionObserver ──
+    // ── Dock entrance: slide up then icons pop in ──
     const dockItems = document.querySelectorAll('.dock-item');
+    setTimeout(() => {
+      dockItems.forEach((item, i) => {
+        setTimeout(() => {
+          item.classList.add('icon-in');
+          item.addEventListener('animationend', () => {
+            item.style.opacity = '1';
+            item.classList.remove('icon-in');
+          }, { once: true });
+        }, 380 + i * 70);
+      });
+    }, 0);
+
+    // ── Dock: active state tracking + bounce ──
     const sectionObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         const id = entry.target.id;
         dockItems.forEach(item => {
           const match = item.dataset.target === id;
-          item.classList.toggle('active', match);
+          if (match && !item.classList.contains('active')) {
+            item.classList.add('active', 'bounce-active');
+            item.addEventListener('animationend', () => item.classList.remove('bounce-active'), { once: true });
+          } else if (!match) {
+            item.classList.remove('active');
+          }
         });
       });
     }, { threshold: 0.6, root: document.getElementById('scroll-container') });
@@ -1073,18 +1267,135 @@
 
     document.querySelectorAll('.slide-left, .slide-right').forEach(el => slideObserver.observe(el));
 
-    // ── Contact form ──
-    const contactBtn = document.getElementById('contact-submit');
-    contactBtn.addEventListener('click', e => {
+    // ── Typing cursor (fires after eyebrow fade-in at 100ms + 600ms duration) ──
+    const eyebrowText = 'Robotics Software Engineer · Perception · Navigation · Edge AI';
+    const typedEl  = document.getElementById('eyebrow-text');
+    const cursorEl = document.getElementById('typing-cursor');
+
+    function typeLoop() {
+      let i = 0;
+      // Type forward
+      function typeForward() {
+        if (i <= eyebrowText.length) {
+          typedEl.textContent = eyebrowText.slice(0, i++);
+          setTimeout(typeForward, 36);
+        } else {
+          // Pause at end, then delete
+          setTimeout(deleteBack, 1800);
+        }
+      }
+      // Delete backward
+      function deleteBack() {
+        if (i >= 0) {
+          typedEl.textContent = eyebrowText.slice(0, i--);
+          setTimeout(deleteBack, 18);
+        } else {
+          // Pause at empty, then retype
+          setTimeout(typeForward, 600);
+        }
+      }
+      typeForward();
+    }
+
+    setTimeout(typeLoop, 750);
+
+    // ── Count-up numbers (fires when about section enters view) ──
+    let countedUp = false;
+    function countTo(el, target, suffix, duration, decimals) {
+      let cur = 0;
+      const steps = duration / 16;
+      const inc = target / steps;
+      const t = setInterval(() => {
+        cur = Math.min(cur + inc, target);
+        el.textContent = (decimals ? cur.toFixed(2) : Math.round(cur)) + suffix;
+        if (cur >= target) clearInterval(t);
+      }, 16);
+    }
+    const aboutObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting || countedUp) return;
+        countedUp = true;
+        setTimeout(() => countTo(document.getElementById('m-throughput'), 54, '%',  900, false), 0);
+        setTimeout(() => countTo(document.getElementById('m-detection'),  25, 'ms', 700, false), 150);
+        setTimeout(() => countTo(document.getElementById('m-speedup'),   2.5, '×',  800, true),  300);
+        setTimeout(() => countTo(document.getElementById('m-map'),       0.91, '',  950, true),  450);
+      });
+    }, { threshold: 0.4, root: document.getElementById('scroll-container') });
+    const aboutSection = document.getElementById('about');
+    if (aboutSection) aboutObserver.observe(aboutSection);
+
+    // ── Skill pill cascade (fires when skills section enters view) ──
+    let cascaded = false;
+    const skillsObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting || cascaded) return;
+        cascaded = true;
+        document.querySelectorAll('.skill-pill').forEach((pill, i) => {
+          setTimeout(() => pill.classList.add('pill-in'), i * 55);
+        });
+      });
+    }, { threshold: 0.2, root: document.getElementById('scroll-container') });
+    const skillsSection = document.getElementById('skills');
+    if (skillsSection) skillsObserver.observe(skillsSection);
+
+    // ── Bullet stagger (fires per exp-card entering view) ──
+    const bulletObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.querySelectorAll('.exp-bullet').forEach((b, i) => {
+          setTimeout(() => b.classList.add('bullet-in'), i * 100);
+        });
+        bulletObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.2, root: document.getElementById('scroll-container') });
+    document.querySelectorAll('.exp-card').forEach(card => bulletObserver.observe(card));
+
+    // ── Scroll progress bar ──
+    const scrollContainer = document.getElementById('scroll-container');
+    const progressBar = document.getElementById('scroll-progress');
+    scrollContainer.addEventListener('scroll', () => {
+      const pct = scrollContainer.scrollTop / (scrollContainer.scrollHeight - scrollContainer.clientHeight) * 100;
+      progressBar.style.width = Math.min(Math.round(pct), 100) + '%';
+    });
+
+    // ── Project card border trace ──
+    document.querySelectorAll('.proj-card').forEach(card => {
+      card.addEventListener('mouseenter', () => card.classList.add('tracing'));
+      card.addEventListener('mouseleave', () => card.classList.remove('tracing'));
+    });
+
+    // ── Contact form (Formspree) ──
+    const contactForm = document.getElementById('contact-form');
+    const contactBtn  = document.getElementById('contact-submit');
+    contactForm.addEventListener('submit', async e => {
       e.preventDefault();
-      contactBtn.textContent = '✓ Message Sent';
-      contactBtn.style.borderColor = '#4ade80';
-      contactBtn.style.color = '#4ade80';
+      contactBtn.textContent = 'Sending…';
+      contactBtn.disabled = true;
+      try {
+        const res = await fetch(contactForm.action, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          contactBtn.textContent = '✓ Message Sent';
+          contactBtn.style.borderColor = '#4ade80';
+          contactBtn.style.color = '#4ade80';
+          contactForm.reset();
+        } else {
+          throw new Error();
+        }
+      } catch {
+        contactBtn.textContent = 'Failed — email me directly';
+        contactBtn.style.borderColor = '#f87171';
+        contactBtn.style.color = '#f87171';
+      }
       setTimeout(() => {
         contactBtn.textContent = 'Send Message';
         contactBtn.style.borderColor = '';
         contactBtn.style.color = '';
-      }, 2500);
+        contactBtn.disabled = false;
+      }, 3000);
     });
   </script>
 </body>
